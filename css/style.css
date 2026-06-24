@@ -1,0 +1,272 @@
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Segoe UI',sans-serif;
+}
+
+/* BODY */
+
+body{
+    background:#000;
+    color:red;
+}
+
+/* CONTAINER */
+
+.container{
+    width:90%;
+    max-width:1100px;
+    margin:auto;
+    padding:30px 0;
+}
+
+/* HERO SECTION */
+
+.hero{
+    height:300px;
+    background:url('../images/about hero.jpg') center/cover no-repeat;
+    position:relative;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+}
+
+.overlay{
+    position:absolute;
+    inset:0;
+    background:rgba(0,0,0,.65);
+}
+
+.hero-content{
+    position:relative;
+    z-index:2;
+    text-align:center;
+    color:white;
+}
+
+.hero-content h1{
+    font-size:3rem;
+    margin-bottom:10px;
+    color:red;
+}
+
+.hero-content p{
+    font-size:1.1rem;
+}
+
+/* CARDS */
+
+.card{
+    background:#111;
+    color:white;
+    border:1px solid #222;
+    border-radius:15px;
+    padding:20px;
+    margin-bottom:15px;
+    box-shadow:0 4px 15px rgba(0,0,0,.4);
+    transition:all 0.3s ease;
+}
+
+.card:hover{
+    border:1px solid red;
+    box-shadow:
+        0 0 10px red,
+        0 0 20px red,
+        0 0 30px red;
+}
+
+.card h2{
+    color:red;
+    margin-bottom:15px;
+}
+
+.card h2 i{
+    margin-right:10px;
+}
+
+/* SPLIT LAYOUT */
+
+.split{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:20px;
+    align-items:center;
+}
+
+.image-box img{
+    width:100%;
+    border-radius:12px;
+    object-fit:cover;
+}
+
+/* MISSION & VISION */
+
+.mission-vision{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:15px;
+}
+
+/* VALUES */
+
+.values-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(180px,1fr));
+    gap:15px;
+}
+
+.value-box{
+    background:#181818;
+    padding:15px;
+    border-radius:12px;
+    text-align:center;
+    transition:.3s;
+}
+
+.value-box:hover{
+    transform:translateY(-5px);
+    border:1px solid red;
+    box-shadow:
+        0 0 10px red,
+        0 0 20px red,
+        0 0 30px red;
+}
+
+.value-box i{
+    font-size:2rem;
+    color:red;
+    margin-bottom:10px;
+}
+
+.value-box h3{
+    margin-bottom:8px;
+}
+
+.value-box p{
+    font-size:.9rem;
+    color:#ccc;
+}
+
+/* TEAM */
+
+.team-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+    gap:15px;
+}
+
+.team-member{
+    background:#181818;
+    border:1px solid #333;
+    border-radius:12px;
+    text-align:center;
+    padding:15px;
+    transition:.3s;
+}
+
+.team-member:hover{
+    transform:translateY(-5px);
+    border:1px solid red;
+    box-shadow:
+        0 0 10px red,
+        0 0 20px red,
+        0 0 30px red;
+}
+
+.team-member h3{
+    margin-top:10px;
+}
+
+.team-member span{
+    color:red;
+    font-size:.9rem;
+}
+
+/* AVATAR */
+
+.avatar{
+    width:65px;
+    height:65px;
+    border-radius:50%;
+    background:red;
+    color:white;
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+
+    margin:auto;
+    margin-bottom:10px;
+}
+
+.avatar i{
+    font-size:1.6rem;
+}
+
+/* CTA */
+
+.cta{
+    background:red;
+    color:white;
+    text-align:center;
+    padding:40px 20px;
+    border-radius:15px;
+}
+
+.cta h2{
+    margin-bottom:10px;
+}
+
+.cta p{
+    margin-bottom:20px;
+}
+
+/* BUTTON */
+
+.btn{
+    display:inline-block;
+    background:white;
+    color:red;
+    text-decoration:none;
+    padding:12px 25px;
+    border-radius:30px;
+    font-weight:bold;
+    transition:.3s;
+}
+
+.btn:hover{
+    background:#000;
+    color:white;
+    border:1px solid white;
+}
+
+.btn i{
+    margin-left:8px;
+}
+
+/* RESPONSIVE */
+
+@media(max-width:768px){
+
+    .split{
+        grid-template-columns:1fr;
+    }
+
+    .mission-vision{
+        grid-template-columns:1fr;
+    }
+
+    .hero{
+        height:250px;
+    }
+
+    .hero-content h1{
+        font-size:2.3rem;
+    }
+
+    .hero-content p{
+        font-size:1rem;
+    }
+}
