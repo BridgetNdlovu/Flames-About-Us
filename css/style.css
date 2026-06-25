@@ -1,4 +1,1110 @@
+/* --- Import Google Font --- */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght=300;400;600;800&display=swap');
 
+/* --- Reset & Base Styles --- */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+}
+
+/* Theme variables for card image and add-button sizing
+   - Makes it easy to tweak sizes globally and keep images consistent */
+:root{
+    --card-img-height: 220px; /* default card image height increased to fit page better */
+    --add-btn-size: 40px;     /* default add-button size (reduced) */
+    --add-btn-font: 18px;     /* default add-button font-size */
+    --menu-card-img-height: 220px; /* menu-specific image height increased so menu images fit page */
+    /* Button theme */
+    --primary: #ff2a2a;
+    --primary-dark: #cc1f1f;
+    --btn-radius: 12px;
+    --btn-padding: 10px 18px;
+    --btn-shadow: 0 10px 30px rgba(0,0,0,0.45);
+}
+
+body {
+    background-color: #fafafa; 
+    color: #ffffff;
+    overflow-x: hidden;
+}
+
+/* --- Header / Navigation --- */
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 8%;
+    background-color: #000000;
+    border-bottom: 2px solid #ff2a2a; /* Red accent border */
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.logo {
+    font-size: 28px;
+    font-weight: 800;
+    color: #ff2a2a;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.logo span {
+    color: #ffffff;
+}
+
+nav ul {
+    display: flex;
+    list-style: none;
+}
+
+nav ul li {
+    margin-left: 30px;
+}
+
+nav ul li a {
+    color: #ffffff;
+    text-decoration: none;
+    font-weight: 500;
+    transition: color 0.3s ease;
+}
+
+nav ul li a:hover {
+    color: #ff2a2a;
+}
+
+/* --- Hero Section --- */
+.hero {
+    text-align: center;
+    padding: 80px 20px 40px 20px;
+}
+
+.hero h1 {
+    font-size: 50px;
+    font-weight: 800;
+    text-transform: uppercase;
+    margin-bottom: 10px;
+}
+
+.hero h1 span {
+    color: #ff2a2a;
+    text-shadow: 0 0 15px rgba(255, 42, 42, 0.6);
+}
+
+.hero p {
+    font-size: 18px;
+    color: #cccccc;
+    max-width: 600px;
+    margin: 0 auto 30px auto;
+}
+
+.btn-order {
+    display: inline-block;
+    background-color: #ff2a2a;
+    color: #ffffff;
+    padding: 12px 30px;
+    font-weight: 600;
+    text-decoration: none;
+    border-radius: 5px;
+    text-transform: uppercase;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 15px rgba(255, 42, 42, 0.4);
+}
+
+.btn-order:hover {
+    background-color: #cc1f1f;
+    transform: translateY(-3px);
+}
+
+/* --- Food Menu Slider Section --- */
+.menu-slider-container {
+    width: 100%;
+    padding: 60px 0;
+    background: #ffffff;
+    overflow: hidden; /* Hides cards moving out of bounds */
+    position: relative;
+}
+
+.menu-title {
+    text-align: center; 
+    font-size: 32px;
+    margin-bottom: 40px;
+    text-transform: uppercase;
+}
+
+.menu-title span {
+    color: #ff2a2a;
+}
+
+/* The Animated Track */
+.menu-track {
+    display: flex;
+    width: calc(320px * 8); /* 320px = 280px width + 40px margin total per card */
+    animation: scrollMenu 25s linear infinite;
+}
+
+/* Pause animation when user hovers */
+.menu-track:hover {
+    animation-play-state: paused;
+}
+
+/* Individual Food Card */
+.food-card {
+    width: 280px;
+    background-color: #1a1a1a;
+    border: 1px solid #333333;
+    border-radius: 10px;
+    padding: 20px;
+    margin: 0 20px;
+    text-align: center;
+    transition: border-color 0.3s ease, transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.food-card:hover {
+    border-color: #ff2a2a;
+    transform: translateY(-5px);
+    box-shadow: 0 5px 15px rgba(255, 42, 42, 0.2);
+}
+
+/* --- Real Image Styling --- */
+.food-card img {
+        /*
+            Ensure all card images use the same fixed height and cover the
+            image area without distortion. This guarantees consistent card
+            appearance across the site (food cards and menu cards).
+        */
+        width: 100%;
+        height: var(--card-img-height); /* unified, reduced height */
+        object-fit: cover; /* crop to fill without stretching */
+        border-radius: 8px;
+        margin-bottom: 12px; /* slightly reduced spacing */
+        border: 1px solid #222222;
+        transition: border-color 0.2s ease, transform 0.2s ease;
+}
+
+/* Make the image pop a bit when hovering over the card */
+.food-card:hover img {
+    border-color: #ff2a2a;
+    transform: scale(1.02);
+}
+
+.food-card h3 {
+    font-size: 22px;
+    margin-bottom: 8px;
+    color: #ffffff;
+}
+
+.food-card p {
+    font-size: 14px;
+    color: #aaaaaa;
+    margin-bottom: 15px;
+    line-height: 1.4;
+}
+
+.food-price {
+    font-size: 18px;
+    font-weight: 600;
+    color: #ff2a2a;
+}
+
+/* --- Keyframe Animation for Infinite Scroll --- */
+@keyframes scrollMenu {
+    0% {
+        transform: translateX(0);
+    }
+    100% {
+        transform: translateX(calc(-320px * 4)); /* Shifts exactly 4 unique cards over */
+    }
+}
+
+/* --- Section Titles --- */
+.section,
+.steps,
+.promo-banner {
+    padding: 60px 8%;
+}
+
+.section-title,
+.menu-title {
+    font-size: 32px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 16px;
+}
+
+.section-title span,
+.menu-title span {
+    color: #ff2a2a;
+}
+
+.section-sub {
+    max-width: 700px;
+    margin-bottom: 40px;
+    color: black;
+    line-height: 1.6;
+}
+
+.deals-grid,
+.steps-grid,
+.menu-grid,
+.footer-grid {
+    display: grid;
+    gap: 24px;
+}
+
+.deals-grid {
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+}
+
+.deal-card,
+.menu-card,
+.step,
+.promo-banner,
+.footer-col {
+    background-color: #131313;
+    border: 1px solid #1f1f1f;
+    border-radius: 18px;
+    padding: 24px;
+}
+
+.deal-card {
+    position: relative;
+    min-height: 260px;
+}
+
+.deal-pct {
+    font-size: 20px;
+    font-weight: 800;
+    color: #ff2a2a;
+    margin-bottom: 18px;
+}
+
+.deal-name {
+    font-size: 20px;
+    font-weight: 700;
+    margin-bottom: 12px;
+}
+
+.deal-desc {
+    color: black;
+    margin-bottom: 18px;
+    line-height: 1.6;
+}
+
+.deal-prices {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 24px;
+}
+
+.deal-now {
+    font-size: 22px;
+    font-weight: 700;
+    color: #ffffff;
+}
+
+.deal-was {
+    font-size: 16px;
+    color: #888888;
+    text-decoration: line-through;
+}
+
+.btn,
+button,
+.btn-order,
+.deal-btn,
+.copy-btn,
+.checkout-btn,
+.add-to-cart,
+.cat-tab,
+.place-order-btn {
+    font-family: inherit;
+    cursor: pointer;
+    border: none;
+    outline: none;
+    color: #ffffff;
+    background: linear-gradient(180deg, var(--primary), var(--primary-dark));
+    padding: var(--btn-padding);
+    border-radius: var(--btn-radius);
+    box-shadow: var(--btn-shadow);
+    transition: transform 0.18s ease, box-shadow 0.18s ease, opacity 0.12s ease;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+    font-weight: 700;
+}
+
+/* Smaller compact variant for icon add buttons */
+.add-to-cart {
+    width: var(--add-btn-size);
+    height: var(--add-btn-size);
+    padding: 0;
+    font-size: var(--add-btn-font);
+    border-radius: 10px;
+    box-shadow: 0 6px 18px rgba(0,0,0,0.45);
+}
+
+/* Pills/tabs use a subtle neutral background when inactive */
+.cat-tab {
+    background: linear-gradient(180deg,#161616,#111111);
+    color: #dcdcdc;
+    border-radius: 999px;
+    padding: 10px 16px;
+}
+
+.cat-tab.active {
+    background: linear-gradient(180deg, var(--primary), var(--primary-dark));
+    color: #fff;
+}
+
+/* Hover / focus states */
+.btn:hover,
+.deal-btn:hover,
+.copy-btn:hover,
+.checkout-btn:hover,
+.add-to-cart:hover,
+.cat-tab:hover,
+.place-order-btn:hover {
+    transform: translateY(-3px);
+    box-shadow: red;
+    opacity: 0.98;
+}
+
+.btn:focus,
+.deal-btn:focus,
+.copy-btn:focus,
+.checkout-btn:focus,
+.add-to-cart:focus,
+.cat-tab:focus,
+.place-order-btn:focus {
+    outline: 3px red;
+    outline-offset: 3px;
+}
+
+/* Full-width checkout / CTA */
+.checkout-btn,
+.place-order-btn,
+.btn-order {
+    min-width: 160px;
+}
+
+/* Keep very small circular controls inside cart unchanged */
+.cart-actions button {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    padding: 0;
+    box-shadow: none;
+}
+
+.promo-banner {
+    display: grid;
+    grid-template-columns: 1.5fr 1fr;
+    align-items: center;
+    gap: 24px;
+    border: 1px solid #272727;
+}
+
+.promo-text h3,
+.promo-code-label {
+    margin-bottom: 12px;
+}
+
+.promo-text p {
+    color: #d1d1d1;
+    line-height: 1.7;
+}
+
+.promo-code-box {
+    background: rgba(255, 42, 42, 0.08);
+    border: 1px solid rgba(255, 42, 42, 0.22);
+    padding: 24px;
+    border-radius: 18px;
+}
+
+.promo-code-label {
+    font-size: 12px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: #ffb5b5;
+}
+
+.promo-code {
+    font-size: 28px;
+    font-weight: 800;
+    letter-spacing: 2px;
+    margin-bottom: 18px;
+}
+
+.cat-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin: 0 0 30px;
+}
+
+.cat-tab {
+    padding: 12px 20px;
+    background-color: #1a1a1a;
+    color: #cccccc;
+    font-weight: 600;
+}
+
+.cat-tab.active {
+    background-color: #ff2a2a;
+    color: #ffffff;
+}
+
+.menu-grid {
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+}
+
+.menu-card {
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    min-height: 100%;
+}
+
+.card-img-wrap {
+    position: relative;
+    overflow: hidden;
+    border-radius: 18px;
+    margin-bottom: 18px;
+}
+
+.card-img-wrap img {
+    /* Ensure menu-card images match the unified card image height
+       so all card images appear the same across the UI. */
+    width: 100%;
+    height: var(--card-img-height);
+    object-fit: cover;
+    transition: transform 0.2s ease;
+}
+
+.menu-card:hover .card-img-wrap img {
+    transform: scale(1.02);
+}
+
+.card-ribbon {
+    position: absolute;
+    top: 18px;
+    left: 18px;
+    background-color: white;
+    color: #ffffff;
+    padding: 8px 12px;
+    border-radius: 999px;
+    font-size: 12px;
+    text-transform: uppercase;
+}
+
+.card-ribbon.hot-badge { background-color: #ff2a2a; }
+.card-ribbon.deal-badge { background-color: #d18a1f; }
+.card-ribbon.new-badge { background-color: #1f9c4a; }
+
+.card-body {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    flex: 1;
+}
+
+.card-title {
+    font-size: 20px;
+    font-weight: 700;
+}
+
+.card-desc {
+    color: #d1d1d1;
+    line-height: 1.7;
+    flex: 1;
+}
+
+.card-footer-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+.price-wrap {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.price-main {
+    font-size: 22px;
+    font-weight: 800;
+    color: #ffffff;
+}
+
+.price-old {
+    font-size: 14px;
+    color: #888888;
+    text-decoration: line-through;
+}
+
+.add-to-cart {
+    /* Reduced size for the add button to better fit compact card images.
+       Uses variables so sizes are easy to adjust globally. */
+    width: var(--add-btn-size);
+    height: var(--add-btn-size);
+    display: grid;
+    place-items: center;
+    font-size: var(--add-btn-font);
+    border-radius: 8px;
+    padding: 0;
+}
+
+.steps-grid {
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+}
+
+.step {
+    text-align: center;
+    padding: 32px 24px;
+}
+
+.step-icon {
+    font-size: 32px;
+    margin-bottom: 18px;
+}
+
+.step-num {
+    color: #ff2a2a;
+    font-weight: 800;
+    margin-bottom: 12px;
+}
+
+.step h4 {
+    margin-bottom: 10px;
+}
+
+.step p {
+    color: #d1d1d1;
+    line-height: 1.7;
+}
+
+footer {
+    background-color: white;
+    padding: 40px 8%;
+    color: #cccccc;
+}
+
+.footer-grid {
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    margin-bottom: 30px;
+}
+
+.footer-brand p {
+    margin: 18px 0;
+    color: #bfbfbf;
+    line-height: 1.8;
+}
+
+.footer-social {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.social-btn {
+    display: inline-flex;
+    width: 40px;
+    height: 40px;
+    align-items: center;
+    justify-content: center;
+    background: white;
+    color: #ffffff;
+    border-radius: 50%;
+    text-decoration: none;
+}
+
+.footer-col h5 {
+    margin-bottom: 18px;
+    color: #ffffff;
+}
+
+.footer-col ul {
+    list-style: none;
+}
+
+.footer-col ul li {
+    margin-bottom: 12px;
+}
+
+.footer-col ul li a {
+    color: #cccccc;
+    font-size: 14px;
+    text-decoration: none;
+}
+
+.footer-bottom {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+    border-top: 1px solid #222222;
+    padding-top: 20px;
+    font-size: 13px;
+    color: #777777;
+}
+
+.footer-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.footer-pill {
+    background-color: #111111;
+    padding: 8px 14px;
+    border-radius: 999px;
+    font-size: 12px;
+}
+
+#toast {
+    position: fixed;
+    bottom: 24px;
+    left: 50%;
+    transform: translateX(-50%) translateY(20px);
+    background: rgba(20, 20, 20, 0.95);
+    color: #ffffff;
+    padding: 14px 22px;
+    border-radius: 999px;
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.25s ease, transform 0.25s ease;
+    z-index: 200;
+}
+
+#toast.show {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+}
+
+#cart-overlay,
+#cart-drawer {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    z-index: 150;
+}
+
+#cart-overlay.active {
+    background: rgba(0, 0, 0, 0.55);
+    opacity: 1;
+    pointer-events: auto;
+}
+
+#cart-drawer {
+    width: min(420px, 95vw);
+    max-width: 420px;
+    right: 0;
+    left: auto;
+    background-color: #0f0f0f;
+    box-shadow: -18px 0 40px rgba(0, 0, 0, 0.5);
+    transform: translateX(110%);
+    opacity: 1;
+    pointer-events: auto;
+}
+
+#cart-drawer.active {
+    transform: translateX(0);
+}
+
+.cart-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 24px;
+    border-bottom: 1px solid #222222;
+}
+
+.cart-header h2 {
+    font-size: 22px;
+}
+
+.cart-close {
+    background: transparent;
+    color: #ffffff;
+    font-size: 24px;
+    border: none;
+    cursor: pointer;
+}
+
+#cart-items {
+    padding: 20px 24px;
+    min-height: 220px;
+    overflow-y: auto;
+    max-height: calc(100vh - 300px);
+}
+
+.cart-empty {
+    text-align: center;
+    color: #b2b2b2;
+}
+
+.empty-icon {
+    font-size: 46px;
+    margin-bottom: 16px;
+}
+
+.cart-item {
+    display: grid;
+    grid-template-columns: 72px 1fr auto;
+    gap: 14px;
+    align-items: center;
+    padding: 14px 0;
+    border-bottom: 1px solid #1d1d1d;
+}
+
+.cart-item:last-child {
+    border-bottom: none;
+}
+
+.cart-thumb img {
+    width: 72px;
+    height: 72px;
+    object-fit: cover;
+    border-radius: 16px;
+}
+
+.cart-name {
+    font-weight: 700;
+    margin-bottom: 6px;
+}
+
+.cart-meta {
+    color: #b2b2b2;
+    font-size: 13px;
+}
+
+.cart-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.cart-actions button {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    border: 1px solid #333333;
+    background: #181818;
+    color: #ffffff;
+    font-size: 18px;
+}
+
+.cart-footer {
+    padding: 24px;
+    border-top: 1px solid #222222;
+}
+
+.cart-totals {
+    display: grid;
+    gap: 12px;
+    margin-bottom: 22px;
+}
+
+.cart-row {
+    display: flex;
+    justify-content: space-between;
+    color: #d1d1d1;
+}
+
+.cart-row.total {
+    font-size: 18px;
+    font-weight: 700;
+    color: #ffffff;
+}
+
+.checkout-btn {
+    width: 100%;
+    padding: 16px;
+    font-size: 16px;
+}
+
+@media (max-width: 900px) {
+    header,
+    .section,
+    .steps,
+    .promo-banner,
+    footer {
+        padding-left: 6%;
+        padding-right: 6%;
+    }
+
+    .promo-banner {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 720px) {
+    header {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    nav ul {
+        flex-wrap: wrap;
+        margin-top: 16px;
+    }
+
+    .hero h1 {
+        font-size: 38px;
+    }
+
+    .menu-track {
+        width: auto;
+        animation: none;
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    .food-card {
+        margin: 12px;
+    }
+
+    .cat-tabs {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .footer-bottom {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+}
+
+/*
+    CLEANUP AND RESPONSIVE IMPROVEMENTS
+    - Removed duplicated/contradictory rules that were overriding layout (old reset and order-summary styles).
+    - Add explicit responsive grid rules for Hot Deals, Menu, and How It Works sections.
+    - Ensure hero uses cover background and About Us images maintain aspect ratio.
+*/
+
+/* HOT DEALS: Desktop 4, Tablet 2, Mobile 1 */
+.deals-grid {
+    display: grid; /* ensure grid layout */
+    grid-template-columns: repeat(4, 1fr);
+    gap: 24px;
+}
+
+@media (max-width: 1024px) {
+    .deals-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 720px) {
+    .deals-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* MENU: ensure cards form equal-height rows and avoid overflow */
+.menu-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+    align-items: stretch; /* make cards equal height */
+}
+
+@media (max-width: 1024px) {
+    .menu-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 720px) {
+    .menu-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* menu-specific responsive sizes so menu images scale down appropriately */
+@media (max-width: 1024px) {
+    .menu-card img,
+    .card-img-wrap img {
+        height: 180px !important; /* tablet */
+    }
+}
+
+@media (max-width: 720px) {
+    .menu-card img,
+    .card-img-wrap img {
+        height: 140px !important; /* mobile */
+    }
+}
+
+.menu-card {
+    display: flex;
+    flex-direction: column;
+    height: 100%; /* allow equal height behavior */
+}
+
+/* Prevent overflowing text/images inside cards */
+.menu-card img,
+.card-img-wrap img {
+    /* Force every image inside the #menu section to use the smaller
+       menu-specific image height so every menu picture is equally small. */
+    width: 100%;
+    height: var(--menu-card-img-height) !important;
+    object-fit: cover;
+    display: block;
+}
+
+/* HOW IT WORKS: Desktop 3, Tablet 2, Mobile 1 */
+.steps-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+}
+
+@media (max-width: 1024px) {
+    .steps-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 720px) {
+    .steps-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* HERO: use background-image cover so it fills the area responsively */
+.hero {
+    min-height: 60vh; /* allow tall hero */
+    background-image: url('../images/about hero.jpg'); /* local hero image */
+    background-size: cover;
+    background-position: center center;
+    background-repeat: no-repeat;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 60px 20px; /* keep earlier spacing but allow cover */
+}
+
+/* ABOUT / IMAGE BOX: ensure images fill container while preserving aspect ratio */
+.image-box img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover; /* cover the container without distortion */
+    display: block;
+}
+
+/* final small-screen tweaks */
+@media (max-width: 480px) {
+    .hero {
+        min-height: 40vh;
+        padding: 40px 12px;
+    }
+}
+/* Responsive adjustments for card images and add button
+   - medium screens: slightly smaller
+   - small screens: compact sizes to keep layout tidy */
+@media (max-width: 1024px) {
+    .food-card img,
+    .menu-card img,
+    .card-img-wrap img {
+        height: 120px; /* medium screens: reduce image height */
+    }
+
+    .add-to-cart {
+        width: 36px;
+        height: 36px;
+        font-size: 16px;
+    }
+}
+
+@media (max-width: 720px) {
+    .food-card img,
+    .menu-card img,
+    .card-img-wrap img {
+        height: 100px; /* small screens: keep images compact */
+    }
+
+    .add-to-cart {
+        width: 32px;
+        height: 32px;
+        font-size: 14px;
+    }
+}
+body {
+    margin: 0;
+    min-height: 100vh;
+    display: grid;
+    place-items: center;
+    background: #111;
+    font-family: poppins;
+    color: #fff;
+}
+
+.order-summary {
+    width: min(100%, 360px);
+    padding: 24px;
+    border: 2px solid #ff0000;
+    border-radius: 14px;
+    background: #000;
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
+}
+
+.order-summary h2 {
+    margin: 0 0 20px;
+    text-align: center;
+}
+
+.summary-item {
+    display: flex;
+    justify-content: space-between;
+    gap: 0.75rem;
+    margin: 10px 0;
+}
+
+.summary-item.total {
+    margin-top: 14px;
+    font-size: 1.1rem;
+    font-weight: 700;
+}
+
+.place-order-btn {
+    width: 100%;
+    padding: 12px;
+    margin-top: 18px;
+    border: none;
+    border-radius: 8px;
+    background: #ff0000;
+    color: #fff;
+    font-size: 1rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background-color 0.25s ease;
+}
+
+.place-order-btn:hover {
+    background: #fff;
+    color: #000;
+}
+
+hr {
+    border: none;
+    border-top: 1px solid rgba(255, 255, 255, 0.2);
+    margin: 18px 0;
+}
 *{
     margin:0;
     padding:0;
